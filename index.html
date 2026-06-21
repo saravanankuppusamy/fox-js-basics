@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fox Insurance JavaScript Training - Single Page</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7fb;
+      color: #172033;
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #183b56, #0f6b8f);
+      color: white;
+      padding: 34px 44px;
+    }
+    header h1 { margin: 6px 0 10px; font-size: 34px; }
+    header p { max-width: 920px; margin: 0; font-size: 17px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; opacity: .9; }
+    .container { padding: 24px 34px 50px; }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .metric, .lesson, .monitor, .agenda {
+      background: white;
+      border: 1px solid #dfe7f1;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(15, 38, 64, .07);
+    }
+    .metric { padding: 18px; }
+    .metric span { color: #64748b; font-size: 13px; }
+    .metric strong { display: block; font-size: 27px; margin-top: 6px; color: #0f6b8f; }
+    .agenda { padding: 20px 24px; margin-bottom: 24px; }
+    .agenda ol { columns: 2; margin: 10px 0 0; padding-left: 24px; }
+    .lesson { margin-bottom: 22px; overflow: hidden; }
+    .lesson-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid #e6edf5;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .lesson-header h2 { margin: 0; font-size: 21px; }
+    .lesson-header p { margin: 4px 0 0; color: #526173; }
+    .tag {
+      background: #e8f5fb;
+      color: #0f6b8f;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+      font-weight: bold;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 260px;
+    }
+    .code-panel, .output-panel { padding: 22px; }
+    .code-panel { background: #101827; color: #d7e1f0; border-right: 1px solid #253044; }
+    .code-panel h3, .output-panel h3 { margin-top: 0; font-size: 15px; text-transform: uppercase; letter-spacing: .08em; }
+    pre { margin: 0; white-space: pre-wrap; font-size: 14px; }
+    code { font-family: Consolas, Monaco, monospace; }
+    .output-panel { background: #ffffff; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      background: #0f6b8f;
+      color: white;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 6px 6px 10px 0;
+    }
+    button:hover { background: #0b526f; }
+    label { display: block; margin: 10px 0; color: #334155; font-weight: bold; }
+    input, select {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-top: 5px;
+      font-size: 15px;
+    }
+    .output-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #dbe4ee;
+      min-height: 54px;
+      font-weight: bold;
+    }
+    .success { background: #ecfdf5; border-color: #86efac; color: #166534; }
+    .error { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .monitor { padding: 22px; position: sticky; bottom: 0; border-radius: 16px 16px 0 0; }
+    .monitor h2 { margin: 0 0 8px; }
+    #codeAction {
+      background: #101827;
+      color: #d7e1f0;
+      border-radius: 12px;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-family: Consolas, Monaco, monospace;
+      min-height: 70px;
+    }
+    @media (max-width: 900px) {
+      .dashboard, .split, .form-grid { grid-template-columns: 1fr; }
+      .agenda ol { columns: 1; }
+      .code-panel { border-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">2-Hour Intro to JavaScript for Leaders</div>
+    <h1>Fox Insurance: Single-Page Code + Output Dashboard</h1>
+    <p>Each lesson shows JavaScript code on the left and the business app behavior on the right. Click the examples, then use the Code Action Monitor at the bottom to explain what happened.</p>
+  </header>
+
+  <main class="container">
+    <section class="agenda">
+      <h2>Suggested walkthrough</h2>
+      <ol>
+        <li>JavaScript changes page behavior.</li>
+        <li>Variables store business data.</li>
+        <li>Functions package business logic.</li>
+        <li>Events respond to user actions.</li>
+        <li>Objects represent records.</li>
+        <li>Arrays and loops process many records.</li>
+        <li>Conditionals choose outcomes.</li>
+        <li>Validation enforces business rules.</li>
+      </ol>
+    </section>
+
+    <section class="dashboard">
+      <article class="metric"><span>Total Policies</span><strong id="totalPolicies">0</strong></article>
+      <article class="metric"><span>Monthly Premium</span><strong id="monthlyPremium">$0</strong></article>
+      <article class="metric"><span>Selected Product</span><strong id="selectedProduct">None</strong></article>
+      <article class="metric"><span>Risk Message</span><strong id="riskMessage">Not checked</strong></article>
+    </section>
+
+    <section class="lesson">
+      <div class="lesson-header"><div><h2>1. Variables: Store product data</h2><p>Variables are named containers for business values.</p></div><span class="tag">Data</span></div>
+      <div class="split">
+        <div class="code-panel"><h3>Code</h3><pre><code>function showVariableExample() {
+  const productName = "Auto Insurance";
+  const basePremium = 125;
+
+  variableOutput.textContent =
+    `${productName} starts at $${basePremium} per month.`;
+}</code></pre></div>
+        <div class="output-panel"><h3>Output</h3><button onclick="showVariableExample()">Run variable example</button><div class="output-box" id="variableOutput">Output appears here.</div></div>
+      </div>
+    </section>
+
+    <section class="lesson">
+      <div class="lesson-header"><div><h2>2. Functions: Calculate a quote</h2><p>Functions package repeatable business logic.</p></div><span class="tag">Logic</span></div>
+      <div class="split">
+        <div class="code-panel"><h3>Code</h3><pre><code>function calculateQuote(base, multiplier) {
+  return Math.round(base * multiplier);
+}
+
+function calculateQuoteExample() {
+  const quote = calculateQuote(base, multiplier);
+  monthlyPremium.textContent = `$${quote}`;
+}</code></pre></div>
+        <div class="output-panel"><h3>Output</h3><label>Base premium <input id="basePremium" type="number" value="125" /></label><label>Risk multiplier <input id="riskMultiplier" type="number" step="0.1" value="1.2" /></label><button onclick="calculateQuoteExample()">Calculate quote</button><div class="output-box" id="quoteOutput">Quote appears here.</div></div>
+      </div>
+    </section>
+
+    <section class="lesson">
+      <div class="lesson-header"><div><h2>3. Events: Respond to clicks</h2><p>Events connect user actions to JavaScript functions.</p></div><span class="tag">Interaction</span></div>
+      <div class="split">
+        <div class="code-panel"><h3>Code</h3><pre><code>&lt;button onclick="selectProduct('Home')"&gt;Home&lt;/button&gt;
+
+function selectProduct(productName) {
+  selectedInsuranceProduct = productName;
+  selectedProduct.textContent = productName;
+}</code></pre></div>
+        <div class="output-panel"><h3>Output</h3><button onclick="selectProduct('Auto')">Auto</button><button onclick="selectProduct('Home')">Home</button><button onclick="selectProduct('Health')">Health</button><button onclick="selectProduct('Travel')">Travel</button><div class="output-box" id="eventOutput">Choose a product.</div></div>
+      </div>
+    </section>
+
+    <section class="lesson">
+      <div class="lesson-header"><div><h2>4. Objects: Represent a customer policy</h2><p>Objects group related facts into one business record.</p></div><span class="tag">Records</span></div>
+      <div class="split">
+        <div class="code-panel"><h3>Code</h3><pre><code>const policy = {
+  customer: "Avery Lee",
+  product: "Home",
+  premium: 180
+};
+
+objectOutput.textContent =
+  `${policy.customer} has ${policy.product} Insurance.`;</code></pre></div>
+        <div class="output-panel"><h3>Output</h3><button onclick="showObjectExample()">Show customer policy</button><div class="output-box" id="objectOutput">Policy appears here.</div></div>
+      </div>
+    </section>
+
+    <section class="lesson">
+      <div class="lesson-header"><div><h2>5. Arrays and loops: Summarize policies</h2><p>Arrays hold lists; loops process each record.</p></div><span class="tag">Lists</span></div>
+      <div class="split">
+        <div class="code-panel"><h3>Code</h3><pre><code>const policies = [ ... ];
+let total = 0;
+
+policies.forEach(function(policy) {
+  total = total + policy.premium;
+});</code></pre></div>
+        <div class="output-panel"><h3>Output</h3><button onclick="summarizePoliciesExample()">Summarize policies</button><div class="output-box" id="arrayOutput">Summary appears here.</div></div>
+      </div>
+    </section>
+
+    <section class="lesson">
+      <div class="lesson-header"><div><h2>6. Conditionals: Make a risk decision</h2><p>Conditionals let the app choose different outcomes.</p></div><span class="tag">Decision</span></div>
+      <div class="split">
+        <div class="code-panel"><h3>Code</h3><pre><code>if (age &lt; 25) {
+  message = "Higher risk review needed";
+} else if (age &gt; 75) {
+  message = "Senior driver review needed";
+} else {
+  message = "Standard risk";
+}</code></pre></div>
+        <div class="output-panel"><h3>Output</h3><label>Driver age <input id="driverAge" type="number" value="35" /></label><button onclick="checkRiskExample()">Check risk</button><div class="output-box" id="riskOutput">Risk result appears here.</div></div>
+      </div>
+    </section>
+
+    <section class="lesson">
+      <div class="lesson-header"><div><h2>7. Data validation: Quote request form</h2><p>Validation checks business rules before accepting data.</p></div><span class="tag">Validation</span></div>
+      <div class="split">
+        <div class="code-panel"><h3>Code</h3><pre><code>if (!customerName) {
+  showValidationError("Customer name is required.");
+  return;
+}
+
+if (!customerEmail.includes("@")) {
+  showValidationError("Enter a valid email.");
+  return;
+}
+
+if (coverageAmount &lt; 10000) {
+  showValidationError("Coverage must be at least $10,000.");
+  return;
+}</code></pre></div>
+        <div class="output-panel"><h3>Output</h3><form id="quoteForm" onsubmit="validateQuoteForm(event)"><div class="form-grid"><label>Customer name <input id="customerName" type="text" placeholder="Example: Jordan Fox" /></label><label>Insurance type <select id="insuranceType"><option value="">Choose one</option><option>Auto</option><option>Home</option><option>Health</option><option>Travel</option></select></label><label>Email <input id="customerEmail" type="email" placeholder="name@example.com" /></label><label>Coverage amount <input id="coverageAmount" type="number" placeholder="10000" /></label></div><button type="submit">Submit quote request</button></form><div class="output-box" id="validationOutput">Validation result appears here.</div></div>
+      </div>
+    </section>
+
+    <section class="monitor">
+      <h2>Code Action Monitor</h2>
+      <div id="codeAction">No action yet. Click an example above.</div>
+    </section>
+  </main>
+
+  <script>
+    let selectedInsuranceProduct = "None";
+    let totalPolicyCount = 0;
+    let totalMonthlyPremium = 0;
+
+    const policies = [
+      { customer: "Avery Lee", product: "Auto", premium: 125 },
+      { customer: "Sam Rivera", product: "Home", premium: 180 },
+      { customer: "Mina Patel", product: "Health", premium: 240 },
+      { customer: "Jordan Fox", product: "Travel", premium: 65 }
+    ];
+
+    function updateCodeAction(message) {
+      document.getElementById("codeAction").textContent = message;
+    }
+
+    function updateDashboard() {
+      document.getElementById("totalPolicies").textContent = totalPolicyCount;
+      document.getElementById("monthlyPremium").textContent = `$${totalMonthlyPremium}`;
+      document.getElementById("selectedProduct").textContent = selectedInsuranceProduct;
+    }
+
+    function showVariableExample() {
+      const productName = "Auto Insurance";
+      const basePremium = 125;
+      document.getElementById("variableOutput").textContent = `${productName} starts at $${basePremium} per month.`;
+      updateCodeAction(`Variable example ran:\nconst productName = "${productName}";\nconst basePremium = ${basePremium};\nThe page used those values to display the product message.`);
+    }
+
+    function calculateQuote(base, multiplier) {
+      return Math.round(base * multiplier);
+    }
+
+    function calculateQuoteExample() {
+      const base = Number(document.getElementById("basePremium").value);
+      const multiplier = Number(document.getElementById("riskMultiplier").value);
+      const quote = calculateQuote(base, multiplier);
+      totalMonthlyPremium = quote;
+      totalPolicyCount = 1;
+      updateDashboard();
+      document.getElementById("quoteOutput").textContent = `Estimated monthly premium: $${quote}`;
+      updateCodeAction(`Function example ran:\ncalculateQuote(${base}, ${multiplier}) returned ${quote}.\nThe dashboard premium metric was updated.`);
+    }
+
+    function selectProduct(productName) {
+      selectedInsuranceProduct = productName;
+      updateDashboard();
+      document.getElementById("eventOutput").textContent = `You selected ${productName} Insurance.`;
+      updateCodeAction(`Event example ran:\nA button click called selectProduct("${productName}").\nJavaScript changed the selected product on the dashboard.`);
+    }
+
+    function showObjectExample() {
+      const policy = { customer: "Avery Lee", product: "Home", premium: 180 };
+      document.getElementById("objectOutput").textContent = `${policy.customer} has ${policy.product} Insurance at $${policy.premium}/month.`;
+      updateCodeAction(`Object example ran:\nThe policy object grouped customer, product, and premium.\nJavaScript read policy.customer, policy.product, and policy.premium.`);
+    }
+
+    function summarizePoliciesExample() {
+      let total = 0;
+      policies.forEach(function(policy) { total = total + policy.premium; });
+      totalPolicyCount = policies.length;
+      totalMonthlyPremium = total;
+      updateDashboard();
+      document.getElementById("arrayOutput").textContent = `${policies.length} policies total $${total} in monthly premium.`;
+      updateCodeAction(`Array and loop example ran:\npolicies.forEach(...) visited every policy record.\nThe loop added each premium and produced a total of $${total}.`);
+    }
+
+    function checkRiskExample() {
+      const age = Number(document.getElementById("driverAge").value);
+      let message;
+      if (age < 25) {
+        message = "Higher risk review needed";
+      } else if (age > 75) {
+        message = "Senior driver review needed";
+      } else {
+        message = "Standard risk";
+      }
+      document.getElementById("riskMessage").textContent = message;
+      document.getElementById("riskOutput").textContent = message;
+      updateCodeAction(`Conditional example ran:\nDriver age was ${age}.\nJavaScript used if / else if / else to choose: "${message}".`);
+    }
+
+    function validateQuoteForm(event) {
+      event.preventDefault();
+      const customerName = document.getElementById("customerName").value.trim();
+      const insuranceType = document.getElementById("insuranceType").value;
+      const customerEmail = document.getElementById("customerEmail").value.trim();
+      const coverageAmount = Number(document.getElementById("coverageAmount").value);
+      const output = document.getElementById("validationOutput");
+      output.classList.remove("success", "error");
+
+      if (!customerName) { showValidationError(output, "Customer name is required."); return; }
+      if (!insuranceType) { showValidationError(output, "Please choose an insurance type."); return; }
+      if (!customerEmail.includes("@")) { showValidationError(output, "Please enter a valid email address."); return; }
+      if (coverageAmount < 10000) { showValidationError(output, "Coverage amount must be at least $10,000."); return; }
+
+      output.classList.add("success");
+      output.textContent = `Quote request accepted for ${customerName}: ${insuranceType}, $${coverageAmount} coverage.`;
+      selectedInsuranceProduct = insuranceType;
+      totalPolicyCount = totalPolicyCount + 1;
+      updateDashboard();
+      updateCodeAction(`Data validation example passed:\nThe form checked name, insurance type, email, and minimum coverage.\nBecause all values were valid, JavaScript accepted the quote request.`);
+    }
+
+    function showValidationError(output, message) {
+      output.classList.add("error");
+      output.textContent = message;
+      updateCodeAction(`Data validation example stopped submission:\n${message}\nJavaScript used return to stop the function after finding invalid data.`);
+    }
+
+    updateDashboard();
+  </script>
+</body>
+</html>

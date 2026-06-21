@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fox Insurance JavaScript Training Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">2-Hour Intro to JavaScript for Leaders</p>
+      <h1>Fox Insurance Demo Dashboard</h1>
+      <p>Use this simple web app to explain JavaScript through business-friendly examples: quotes, policies, customers, validation, events, arrays, objects, and dashboard metrics.</p>
+    </div>
+    <div class="hero-card">
+      <strong>Teaching idea</strong>
+      <span>Click each button, then point to the highlighted code action panel.</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="lesson-plan card">
+      <h2>Suggested 2-hour flow</h2>
+      <ol>
+        <li>What JavaScript does: page behavior</li>
+        <li>Variables and data types</li>
+        <li>Functions and business logic</li>
+        <li>Events: responding to user clicks</li>
+        <li>Objects and arrays</li>
+        <li>Conditionals</li>
+        <li>Loops and summaries</li>
+        <li>Data validation</li>
+      </ol>
+    </aside>
+
+    <section class="dashboard-grid">
+      <article class="card metric-card">
+        <span>Total Policies</span>
+        <strong id="totalPolicies">0</strong>
+      </article>
+      <article class="card metric-card">
+        <span>Monthly Premium</span>
+        <strong id="monthlyPremium">$0</strong>
+      </article>
+      <article class="card metric-card">
+        <span>Selected Product</span>
+        <strong id="selectedProduct">None</strong>
+      </article>
+      <article class="card metric-card">
+        <span>Risk Message</span>
+        <strong id="riskMessage">Not checked</strong>
+      </article>
+    </section>
+
+    <section class="examples">
+      <article class="card example">
+        <h2>1. Variables: store product data</h2>
+        <p>Leaders can connect this to how systems remember values such as product names and prices.</p>
+        <button onclick="showVariableExample()">Show auto product</button>
+        <div class="output" id="variableOutput">Output appears here.</div>
+        <pre><code>const productName = "Auto Insurance";
+const basePremium = 125;</code></pre>
+      </article>
+
+      <article class="card example">
+        <h2>2. Functions: calculate a quote</h2>
+        <p>A function packages repeatable business logic.</p>
+        <label>Base premium <input id="basePremium" type="number" value="125" /></label>
+        <label>Risk multiplier <input id="riskMultiplier" type="number" step="0.1" value="1.2" /></label>
+        <button onclick="calculateQuoteExample()">Calculate quote</button>
+        <div class="output" id="quoteOutput">Quote appears here.</div>
+        <pre><code>function calculateQuote(base, multiplier) {
+  return base * multiplier;
+}</code></pre>
+      </article>
+
+      <article class="card example">
+        <h2>3. Events: respond to clicks</h2>
+        <p>Events make a page interactive.</p>
+        <div class="button-row">
+          <button onclick="selectProduct('Auto')">Auto</button>
+          <button onclick="selectProduct('Home')">Home</button>
+          <button onclick="selectProduct('Health')">Health</button>
+          <button onclick="selectProduct('Travel')">Travel</button>
+        </div>
+        <div class="output" id="eventOutput">Choose a product.</div>
+        <pre><code>button click → selectProduct("Home") → update dashboard</code></pre>
+      </article>
+
+      <article class="card example">
+        <h2>4. Objects: represent a customer policy</h2>
+        <p>Objects group related facts into one business record.</p>
+        <button onclick="showObjectExample()">Show customer policy</button>
+        <div class="output" id="objectOutput">Policy appears here.</div>
+        <pre><code>const policy = {
+  customer: "Avery Lee",
+  product: "Home",
+  premium: 180
+};</code></pre>
+      </article>
+
+      <article class="card example">
+        <h2>5. Arrays and loops: summarize policies</h2>
+        <p>Arrays hold lists; loops process many records.</p>
+        <button onclick="summarizePoliciesExample()">Summarize policies</button>
+        <div class="output" id="arrayOutput">Summary appears here.</div>
+        <pre><code>policies.forEach(policy => total += policy.premium);</code></pre>
+      </article>
+
+      <article class="card example">
+        <h2>6. Conditionals: simple risk decision</h2>
+        <p>Conditionals help the app choose different actions.</p>
+        <label>Driver age <input id="driverAge" type="number" value="35" /></label>
+        <button onclick="checkRiskExample()">Check risk</button>
+        <div class="output" id="riskOutput">Risk result appears here.</div>
+        <pre><code>if (age &lt; 25) {
+  message = "Higher risk review needed";
+} else {
+  message = "Standard risk";
+}</code></pre>
+      </article>
+
+      <article class="card example wide">
+        <h2>7. Data validation: quote request form</h2>
+        <p>This example validates business data before accepting a quote request.</p>
+        <form id="quoteForm" onsubmit="validateQuoteForm(event)">
+          <div class="form-grid">
+            <label>Customer name <input id="customerName" type="text" placeholder="Example: Jordan Fox" /></label>
+            <label>Insurance type
+              <select id="insuranceType">
+                <option value="">Choose one</option>
+                <option>Auto</option>
+                <option>Home</option>
+                <option>Health</option>
+                <option>Travel</option>
+              </select>
+            </label>
+            <label>Email <input id="customerEmail" type="email" placeholder="name@example.com" /></label>
+            <label>Coverage amount <input id="coverageAmount" type="number" placeholder="10000" /></label>
+          </div>
+          <button type="submit">Submit quote request</button>
+        </form>
+        <div class="output" id="validationOutput">Validation result appears here.</div>
+        <pre><code>if (!customerName || !insuranceType || coverageAmount &lt; 10000) {
+  showError("Please complete the required fields.");
+}</code></pre>
+      </article>
+
+      <article class="card example wide">
+        <h2>Code Action Monitor</h2>
+        <p>Use this as your teaching anchor. Every button updates this area with the action JavaScript just performed.</p>
+        <div class="code-action" id="codeAction">No action yet. Click an example above.</div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

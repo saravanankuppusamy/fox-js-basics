@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fox Insurance Web App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <div class="brand">
+        <span class="logo">🦊</span>
+        <span>Fox Insurance</span>
+      </div>
+      <button class="menu-button" id="menuButton">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#quote">Quote</a></li>
+        <li><a href="#policies">Policies</a></li>
+        <li><a href="#training">Training</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="dashboard">
+      <div>
+        <p class="eyebrow">Manager Learning Demo</p>
+        <h1>Simple insurance dashboard for JavaScript fundamentals</h1>
+        <p>
+          This responsive web app demonstrates variables, data types, arrays,
+          operators, events, and basic decision logic using an insurance scenario.
+        </p>
+        <a class="primary-button" href="#quote">Try the quote calculator</a>
+      </div>
+      <div class="summary-card">
+        <h2>Today’s Portfolio</h2>
+        <div class="metric-grid">
+          <div><strong id="activePolicies">0</strong><span>Active policies</span></div>
+          <div><strong id="monthlyPremium">$0</strong><span>Monthly premium</span></div>
+          <div><strong id="riskLevel">Low</strong><span>Average risk</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container cards" id="quote">
+      <article class="card form-card">
+        <h2>Quote Calculator</h2>
+        <p>Managers can change inputs and see JavaScript update the business outcome.</p>
+
+        <label for="customerName">Customer name</label>
+        <input id="customerName" type="text" placeholder="Example: Priya Shah" />
+
+        <label for="policyType">Policy type</label>
+        <select id="policyType">
+          <option value="Auto">Auto</option>
+          <option value="Home">Home</option>
+          <option value="Life">Life</option>
+          <option value="Business">Business</option>
+        </select>
+
+        <label for="coverageAmount">Coverage amount</label>
+        <input id="coverageAmount" type="number" value="250000" min="50000" step="50000" />
+
+        <label for="riskScore">Risk score: <span id="riskScoreLabel">3</span></label>
+        <input id="riskScore" type="range" min="1" max="5" value="3" />
+
+        <button id="calculateButton" class="primary-button">Calculate Quote</button>
+      </article>
+
+      <article class="card result-card">
+        <h2>Quote Result</h2>
+        <div id="quoteResult" class="quote-result">
+          Enter customer details and calculate a quote.
+        </div>
+      </article>
+    </section>
+
+    <section class="container" id="policies">
+      <div class="section-heading">
+        <p class="eyebrow">Arrays in action</p>
+        <h2>Sample Policies</h2>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Policy</th>
+              <th>Coverage</th>
+              <th>Risk</th>
+              <th>Premium</th>
+            </tr>
+          </thead>
+          <tbody id="policyTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container training" id="training">
+      <div class="section-heading">
+        <p class="eyebrow">2-hour teaching flow</p>
+        <h2>JavaScript fundamentals for managers</h2>
+      </div>
+      <div class="timeline">
+        <div><strong>0–20 min</strong><span>HTML, CSS, responsive layout overview</span></div>
+        <div><strong>20–45 min</strong><span>Variables and data types using policy data</span></div>
+        <div><strong>45–75 min</strong><span>Arrays and rendering the policy table</span></div>
+        <div><strong>75–105 min</strong><span>Operators and quote calculation logic</span></div>
+        <div><strong>105–120 min</strong><span>Manager discussion: automation, ROI, and governance</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fox Insurance Web App — JavaScript Fundamentals Demo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
